@@ -80,9 +80,10 @@ enum FeatureDoodle {
 }
 
 class FeatureDoodlePainter extends CustomPainter {
-  const FeatureDoodlePainter(this.doodle);
+  const FeatureDoodlePainter(this.doodle, {this.color = Colors.white});
 
   final FeatureDoodle doodle;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -90,7 +91,7 @@ class FeatureDoodlePainter extends CustomPainter {
     canvas.scale(size.width / 42, size.height / 42);
     final path = doodle.draw();
     final ink = Paint()
-      ..color = Colors.white
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
@@ -98,7 +99,7 @@ class FeatureDoodlePainter extends CustomPainter {
     canvas.drawPath(path, ink);
     canvas.translate(0.55, -0.4);
     ink
-      ..color = const Color(0x66FFFFFF)
+      ..color = color.withValues(alpha: 0.4)
       ..strokeWidth = 0.8;
     canvas.drawPath(path, ink);
     canvas.restore();
@@ -106,6 +107,6 @@ class FeatureDoodlePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(FeatureDoodlePainter oldDelegate) {
-    return oldDelegate.doodle != doodle;
+    return oldDelegate.doodle != doodle || oldDelegate.color != color;
   }
 }

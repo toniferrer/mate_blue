@@ -20,12 +20,12 @@ void main() {
       ),
     );
 
+    await tester.scrollUntilVisible(find.text('Gestor de mascotas'), 100);
     await tester.scrollUntilVisible(
       find.text('Muy pronto disponible para'),
       250,
     );
     await tester.scrollUntilVisible(find.text('Google Play Store'), 100);
-    await tester.scrollUntilVisible(find.text('Gestor de mascotas'), 100);
     await tester.scrollUntilVisible(
       find.textContaining('2027 © MateBlue'),
       100,

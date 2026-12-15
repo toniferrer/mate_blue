@@ -7,6 +7,8 @@ import 'package:url_launcher/link.dart';
 import '../languages/landing_language.dart';
 import '../widgets/cookie_preferences.dart';
 import '../widgets/feature_doodle.dart';
+import '../widgets/reload_page_stub.dart'
+    if (dart.library.js_interop) '../widgets/reload_page_web.dart';
 import 'website_policy_page.dart';
 
 class MateBlueLandingPage extends StatefulWidget {
@@ -19,6 +21,8 @@ class MateBlueLandingPage extends StatefulWidget {
 class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
   static const _blue = Color(0xFF1747C7);
   static const double _featureSectionGap = 198;
+  static const double _panelMaxWidth = 960;
+  static const double _panelInset = 16;
   static const _ink = Color(0xFF12234B);
 
   var _language = LandingLanguage.es;
@@ -51,172 +55,177 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
           localeForSubtree: Locale(_language.name),
           child: Stack(
             children: [
+              const Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: _blue,
+                    image: DecorationImage(
+                      image: AssetImage('assets/blue-sky.webp'),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
               CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: ColoredBox(
-                      color: _blue,
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            24,
-                            196,
-                            24,
-                            _featureSectionGap,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  'MateBlue',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize:
-                                        (MediaQuery.sizeOf(context).width *
-                                                0.13)
-                                            .clamp(36.0, 112.0),
-                                    fontWeight: FontWeight.w800,
-                                    height: 1.1,
-                                  ),
-                                ),
-                              ),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 680,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    for (final section in _language.sections)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 28),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Semantics(
-                                              header: true,
-                                              child: Text(
-                                                section.heading,
-                                                style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 22,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            Text(
-                                              section.body,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          24,
+                          196,
+                          24,
+                          _featureSectionGap,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 680),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (final section in _language.sections)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 28),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Semantics(
+                                            header: true,
+                                            child: Text(
+                                              section.heading,
                                               style: const TextStyle(
                                                 color: Colors.white,
-                                                fontSize: 17,
-                                                height: 1.55,
+                                                fontSize: 22,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 40),
-                              Text(
-                                _language.comingSoon,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: 12,
-                                runSpacing: 12,
-                                children: [
-                                  FilledButton.icon(
-                                    onPressed: null,
-                                    style: const ButtonStyle(
-                                      minimumSize: WidgetStatePropertyAll(
-                                        Size(0, 48),
-                                      ),
-                                      backgroundColor: WidgetStatePropertyAll(
-                                        Colors.white,
-                                      ),
-                                      foregroundColor: WidgetStatePropertyAll(
-                                        Color(0xFF586173),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            section.body,
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 17,
+                                              height: 1.55,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    icon: const Icon(Icons.language, size: 20),
-                                    label: const Text('Web'),
-                                  ),
-                                  const _StoreButton(
-                                    label: 'App Store',
-                                    url: 'https://www.apple.com/app-store/',
-                                    logoAsset: 'assets/stores/app-store.png',
-                                  ),
-                                  const _StoreButton(
-                                    label: 'Google Play Store',
-                                    url: 'https://play.google.com/store/apps',
-                                    logoAsset: 'assets/stores/google-play.png',
-                                  ),
                                 ],
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: ColoredBox(
-                      color: _blue,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          16,
-                          0,
-                          16,
-                          _featureSectionGap,
-                        ),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 1040),
-                            child: _LandingFeatures(language: _language),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        _panelInset,
+                        0,
+                        _panelInset,
+                        _featureSectionGap,
+                      ),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: _panelMaxWidth,
                           ),
+                          child: _LandingFeatures(language: _language),
                         ),
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        24,
+                        0,
+                        24,
+                        _featureSectionGap,
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            _language.comingSoon,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              FilledButton.icon(
+                                onPressed: null,
+                                style: const ButtonStyle(
+                                  minimumSize: WidgetStatePropertyAll(
+                                    Size(0, 48),
+                                  ),
+                                  backgroundColor: WidgetStatePropertyAll(
+                                    Colors.white,
+                                  ),
+                                  foregroundColor: WidgetStatePropertyAll(
+                                    Color(0xFF586173),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.language, size: 20),
+                                label: const Text('Web'),
+                              ),
+                              const _StoreButton(
+                                label: 'App Store',
+                                url: 'https://www.apple.com/app-store/',
+                                logoAsset: 'assets/stores/app-store.png',
+                              ),
+                              const _StoreButton(
+                                label: 'Google Play Store',
+                                url: 'https://play.google.com/store/apps',
+                                logoAsset: 'assets/stores/google-play.png',
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),
                   SliverFillRemaining(
                     hasScrollBody: false,
-                    child: ColoredBox(
-                      color: _blue,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: FractionallySizedBox(
-                            widthFactor: 0.9,
-                            child: DecoratedBox(
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(24),
-                                ),
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          _panelInset,
+                          0,
+                          _panelInset,
+                          16,
+                        ),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: _panelMaxWidth,
+                          ),
+                          child: DecoratedBox(
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(24),
                               ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                  vertical: 28,
-                                ),
-                                child: _buildFooterContent(),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 28,
                               ),
+                              child: _buildFooterContent(),
                             ),
                           ),
                         ),
@@ -225,7 +234,12 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
                   ),
                 ],
               ),
-              Positioned(top: 12, left: 16, right: 16, child: _buildHeader()),
+              Positioned(
+                top: 12,
+                left: _panelInset,
+                right: _panelInset,
+                child: _buildHeader(),
+              ),
               if (_showCookiePreferences)
                 Positioned(
                   left: 16,
@@ -268,25 +282,43 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (kIsWeb) ...[
-          Semantics(
-            header: true,
-            child: Text(
-              privacyTitle,
-              style: const TextStyle(
-                color: _ink,
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+        Row(
+          children: [
+            Expanded(
+              child: kIsWeb
+                  ? Semantics(
+                      header: true,
+                      child: Text(
+                        privacyTitle,
+                        style: const TextStyle(
+                          color: _ink,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: _buildLanguageSelector(),
               ),
             ),
-          ),
+          ],
+        ),
+        if (kIsWeb) ...[
           const SizedBox(height: 4),
           TextButtonTheme(
             data: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: _blue,
+                foregroundColor: Colors.black,
                 minimumSize: const Size(0, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
               ),
             ),
             child: Wrap(
@@ -331,12 +363,81 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
     );
   }
 
+  Widget _buildLanguageSelector() {
+    return Material(
+      type: MaterialType.transparency,
+      child: PopupMenuButton<LandingLanguage>(
+        initialValue: _language,
+        tooltip: _language.menuLabel,
+        borderRadius: BorderRadius.circular(24),
+        position: PopupMenuPosition.over,
+        color: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: const Color(0x2912234B),
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFFE7E9ED)),
+        ),
+        onSelected: (language) {
+          setState(() => _language = language);
+        },
+        itemBuilder: (context) => [
+          for (final language in LandingLanguage.values)
+            CheckedPopupMenuItem(
+              value: language,
+              checked: language == _language,
+              child: Semantics(
+                localeForSubtree: Locale(language.name),
+                child: Text(language.label),
+              ),
+            ),
+        ],
+        child: Ink(
+          decoration: BoxDecoration(
+            color: const Color(0x99FFFFFF),
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.language, size: 17, color: _ink),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      _language.label,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 16,
+                    color: _ink,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildHeader() {
     final radius = BorderRadius.circular(20);
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 960),
+        constraints: const BoxConstraints(maxWidth: _panelMaxWidth),
         child: DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
@@ -350,8 +451,11 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
           ),
           child: ClipRRect(
             borderRadius: radius,
+            // Isolate the header so the title erases only its surface.
+            clipBehavior: Clip.antiAliasWithSaveLayer,
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+              blendMode: BlendMode.src,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: const Color(0xE0FFFFFF),
@@ -365,95 +469,27 @@ class _MateBlueLandingPageState extends State<MateBlueLandingPage> {
                       horizontal: 16,
                       vertical: 8,
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Flexible(
+                    child: SizedBox(
+                      height: 44,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton(
+                          onPressed: kIsWeb ? reloadPage : null,
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(0, 44),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
                           child: Text(
                             'MateBlue',
                             style: TextStyle(
-                              color: _blue,
+                              foreground: Paint()..blendMode = BlendMode.dstOut,
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: PopupMenuButton<LandingLanguage>(
-                            initialValue: _language,
-                            tooltip: _language.menuLabel,
-                            borderRadius: BorderRadius.circular(24),
-                            position: PopupMenuPosition.under,
-                            offset: const Offset(0, 8),
-                            color: Colors.white,
-                            surfaceTintColor: Colors.transparent,
-                            shadowColor: const Color(0x2912234B),
-                            elevation: 8,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              side: const BorderSide(color: Color(0xFFE7E9ED)),
-                            ),
-                            onSelected: (language) {
-                              setState(() => _language = language);
-                            },
-                            itemBuilder: (context) => [
-                              for (final language in LandingLanguage.values)
-                                CheckedPopupMenuItem(
-                                  value: language,
-                                  checked: language == _language,
-                                  child: Semantics(
-                                    localeForSubtree: Locale(language.name),
-                                    child: Text(language.label),
-                                  ),
-                                ),
-                            ],
-                            child: Ink(
-                              decoration: BoxDecoration(
-                                color: const Color(0x99FFFFFF),
-                                borderRadius: BorderRadius.circular(24),
-                              ),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  minHeight: 44,
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(
-                                        Icons.language,
-                                        size: 17,
-                                        color: _ink,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Flexible(
-                                        child: Text(
-                                          _language.label,
-                                          style: const TextStyle(
-                                            color: _ink,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      const Icon(
-                                        Icons.keyboard_arrow_down_rounded,
-                                        size: 16,
-                                        color: _ink,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -474,9 +510,14 @@ class _LandingFeatures extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final features = language.features;
+    const skyBlue = Color(0xFF04527B);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(24)),
+      ),
       child: Column(
         children: [
           Semantics(
@@ -485,7 +526,7 @@ class _LandingFeatures extends StatelessWidget {
               features.title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: Colors.white,
+                color: skyBlue,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 height: 1.15,
@@ -505,14 +546,14 @@ class _LandingFeatures extends StatelessWidget {
                     children: [
                       CustomPaint(
                         size: const Size.square(40),
-                        painter: FeatureDoodlePainter(doodle),
+                        painter: FeatureDoodlePainter(doodle, color: skyBlue),
                       ),
                       const SizedBox(height: 10),
                       Text(
                         features.labels[doodle.index],
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: skyBlue,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
