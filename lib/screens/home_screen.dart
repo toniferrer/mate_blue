@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/post_card.dart';
 import '../widgets/story_list.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,10 +26,6 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.favorite_border, color: Colors.black),
             onPressed: () {},
           ),
-          IconButton(
-            icon: const Icon(Icons.chat_bubble_outline, color: Colors.black),
-            onPressed: () {},
-          ),
         ],
       ),
       body: Column(
@@ -39,14 +36,12 @@ class _HomeScreenState extends State<HomeScreen> {
             child: ListView.builder(
               itemCount: 5,
               itemBuilder: (context, index) {
-                return Container(
-                  height: 200,
-                  margin: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 232, 220, 220),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(child: Text('Publicació ${index + 1}')),
+                return PostCard(
+                  username: 'Usuari ${index + 1}',
+                  avatarUrl: 'https://picsum.photos/id/${index + 200}/100/100',
+                  caption: 'Caption de la publicació ${index + 1}',
+                  idPublication: index,
+                  imageUrl: 'https://picsum.photos/id/${index + 100}/500/800',
                 );
               },
             ),

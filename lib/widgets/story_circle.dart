@@ -17,32 +17,32 @@ class StoryCircle extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            width: 60,
-            height: 80,
             padding: const EdgeInsets.all(2.5),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: const LinearGradient(
-                colors: [
-                  Color.fromARGB(255, 145, 140, 140),
-                  Color.fromARGB(255, 196, 218, 220),
-                ],
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-              ),
+            shape: BoxShape.rectangle,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white, width: 2),
+            gradient: const LinearGradient(
+              colors: [
+                Color.fromARGB(255, 145, 140, 140),
+                Color.fromARGB(255, 196, 218, 220),
+              ],
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
             ),
+          ),
             child: Container(
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(13),
+                borderRadius: BorderRadius.circular(9),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(7),
                 child: Image.network(
                   imageUrl,
-                  width: double.infinity,
-                  height: double.infinity,
+                  width: 56,
+                  height: 72,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -51,7 +51,7 @@ class StoryCircle extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             username,
-            style: const TextStyle(fontSize: 11),
+            style: const TextStyle(fontSize: 8),
           ),
         ],
       ),
