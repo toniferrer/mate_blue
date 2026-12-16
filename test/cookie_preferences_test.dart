@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mateblue/languages/landing_language.dart';
 import 'package:mateblue/widgets/cookie_preferences.dart';

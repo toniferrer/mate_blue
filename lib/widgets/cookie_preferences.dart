@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../languages/landing_language.dart';
 import 'cookie_storage_stub.dart'
